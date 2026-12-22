@@ -730,8 +730,13 @@ function detailCard(d, desc) {
     <button type="button" class="similar" data-similar="${esc(d.id)}">Show similar discs</button>
     <dl>${specs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
     ${desc ? `<p>${esc(desc)}</p>` : ""}
-    ${d.link ? `<p><a href="${esc(d.link)}" target="_blank" rel="noopener">View at Marshall Street →</a></p>` : ""}`;
+    <p><a href="${esc(tryDiscsUrl(d))}" target="_blank" rel="noopener">View at Try Discs →</a></p>`;
 }
+
+// a search rather than a product page: Try Discs' product URLs come from their
+// own names, which differ from ours for about one disc in fourteen, and their
+// catalog isn't a build input we could check against
+const tryDiscsUrl = (d) => `https://trydiscs.com/buy?${new URLSearchParams({ q: `${d.brand} ${d.model}` })}`;
 
 // showSimilar filters for the discs that fly like d: the same speed, and turn
 // and fade each within one of its. Glide is left out, as the least trustworthy

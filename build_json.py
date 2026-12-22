@@ -27,7 +27,7 @@ from pathlib import Path
 # its own file below.
 COLUMNS = """id, brand, model, pdga_model, category, speed, glide, turn, fade,
     stability, stability_group, out_of_production,
-    bg_color, text_color, link, image, diameter_cm, height_cm, rim_depth_cm,
+    bg_color, text_color, image, diameter_cm, height_cm, rim_depth_cm,
     rim_thickness_cm, max_weight_g, pdga_approved_date"""
 
 # the order the chart draws discs in, fastest and most overstable first. The
