@@ -9,11 +9,12 @@
 # unlinked discs shows only new ones
 not_approved = [
     # "Dino Discs has not completed the PDGA approval process since their
-    # products are marketed more toward kids"; the Brachiosaurus and
+    # products are marketed more toward kids" (Infinite Discs, infinitediscs.com,
+    # 2026-12); the Brachiosaurus and
     # Stegosaurus are approved only as ABC's Flying Squirrel and Mission
     "Dino Discs | Allosaurus",
     "Dino Discs | Diplodocus",
-    "Dino Discs | Pterodactyl",
+    "Dino Discs | Pterodactylus",
     "Dino Discs | Spinosaurus",
     "Dino Discs | Triceratops",
     "Dino Discs | Tyrannosaurus Rex",
@@ -27,8 +28,9 @@ not_approved = [
 # approved under another company than the brand on the disc
 "Stokely Discs | CHING Juju" = "CHING Disc Golf | JuJu"
 "Stokely Discs | Precision" = "CHING Disc Golf | Precision"
-# the original Tank, 2/1/0/2; Millennium's own Tank - Panzer is a different disc
-"Millennium | Tank" = "CHING Sports | Tank"
+# the original Tank, 2/1/0/2, now Hyzer Bomb's; the Tank - Panzer, approved
+# under Millennium Golf Discs, is a different disc
+"Hyzer Bomb | Tank" = "CHING Sports | Tank"
 
 # RPM: "The Kāhu is also available in extra glide & over stable variants",
 # so the OS is the Kahu mold, as the XG is

@@ -163,12 +163,17 @@ colors = ["#FF6600", "#FFFFFF"]
 
 [brands."Hyzer Bomb"]
 pdga = ["Millennium Golf Discs"]
-colors = ["#B22222", "#FFFFFF"]
+colors = ["#FFE11A", "#000000"]
 
 [[brands."Hyzer Bomb".lineage]]
 with = "Millennium"
-note = "its discs, the Moab, Mortar, Sabot, Marksman and Veteran, are approved under Millennium Golf Discs but marketed as Hyzer Bomb's"
+note = "its discs, the Moab, Mortar, Sabot, Marksman, Veteran and Tank - Panzer, are approved under Millennium Golf Discs but marketed as Hyzer Bomb's"
 source = "pdga; marketing checked by hand, 2026-12"
+
+[[brands."Hyzer Bomb".lineage]]
+with = "CHING Sports"
+note = "the original Tank is approved under CHING Sports in 1998; the Tank - Panzer (2013) is a different disc, designed to complement it"
+source = "pdga, Infinite Discs' description of the Tank-Panzer"
 
 [brands."Infinite Discs"]
 pdga = ["Infinite Discs"]
@@ -212,11 +217,6 @@ pdga = ["MVP Disc Sports"]
 
 [brands.Millennium]
 pdga = ["Millennium Golf Discs"]
-
-[[brands.Millennium.lineage]]
-with = "CHING Sports"
-note = "the original Tank is approved under CHING Sports in 1998; Millennium's own Tank - Panzer (2013) is a different disc, designed to complement it"
-source = "pdga, Infinite Discs' description of the Tank-Panzer"
 
 [brands."Mint Discs"]
 pdga = ["Mint Discs"]
@@ -335,6 +335,11 @@ pdga = ["Yikun Discs"]
 "Millennium | Moab" = "Hyzer Bomb"
 "Millennium | Mortar" = "Hyzer Bomb"
 "Millennium | Sabot" = "Hyzer Bomb"
+"Millennium | Tank" = "Hyzer Bomb"
+# misspelled; the PDGA approved it as the Warrant
+"Dynamic Discs | Warant" = { brand = "Dynamic Discs", model = "Warrant" }
+# also sold as the Pterodactylus, Try Discs' name for it
+"Dino Discs | Pterodactyl" = { brand = "Dino Discs", model = "Pterodactylus" }
 # approved under MVP Disc Sports (21-72), and sold as MVP's
 "Axiom Discs | Uplink" = "MVP"
 "Gateway | Air Strike" = "Arsenal Discs"
