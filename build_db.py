@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build discs.db from the pages fetch.py saved in sources/.
 
-Marshall Street's flight guide is the base dataset: every disc in discs.db is
-one of theirs. It holds one `div.disc-item` per disc, with all of its data in
+Marshall Street's flight guide is where the project started, not an
+authority: for now every disc in discs.db is one of theirs, but manufacturers'
+numbers and the PDGA's specs replace theirs wherever we have them. It holds one `div.disc-item` per disc, with all of its data in
 data-* attributes. The disc's position in the chart gives its Marshall Street
 stability grade (the `stab-X` column, A = very overstable ... Q = very
 understable) and speed row.

@@ -1,8 +1,11 @@
 # Where the disc data comes from
 
-The chart is built from web pages: a retailer's flight guide, which covers
-every disc, and the manufacturers' own pages, which correct its flight
-numbers. Three scripts turn those pages into the JSON the site loads:
+The chart is built from web pages. A disc's flight numbers belong to its
+manufacturer and its specs to the PDGA, so those are the sources we trust.
+The project started from a retailer's flight guide because it lists
+hundreds of discs in one page; it got us going, and we're replacing it
+source by source. Three scripts turn those pages into the JSON the site
+loads:
 
     fetch.py        the web    -> sources/            downloads, the only step that uses the network
     build_db.py     sources/   -> discs.db            parses and merges
@@ -17,7 +20,7 @@ checkout gives the same database every time.
 
 | name     | page                                               | provides |
 |----------|----------------------------------------------------|----------|
-| marshall | https://www.marshallstreetdiscgolf.com/flightguide | every disc and all its data |
+| marshall | https://www.marshallstreetdiscgolf.com/flightguide | the list of discs, and numbers no better source has yet |
 | innova   | https://www.innovadiscs.com/disc-golf-discs/disc-comparison/ | Innova's flight numbers |
 | rpm      | https://www.rpmdiscs.com/disc-golf-discs/          | RPM's flight numbers |
 | pdga     | https://www.pdga.com/technical-standards/equipment-certification/discs/export | every PDGA approved disc, and its specs |
@@ -25,8 +28,13 @@ checkout gives the same database every time.
 `sources/fetched.json` records the URL, time and sha256 of each page's last
 fetch. `build_db.py` copies it into the `sources` table of `discs.db`.
 
-**Marshall Street** is the base dataset. Every disc in `discs.db` is one of
-theirs, with their id, and their stability grade (A–Q) and category.
+**Marshall Street** is where we started, not an authority. It was a
+convenient way to get a few hundred mold names and numbers at once. Today
+every disc in `discs.db` is still one of theirs, with their id, stability
+grade (A–Q) and category, but that's a limit of the build as it stands, not
+a rule: the aim is that every number on the chart comes from the disc's
+manufacturer and every spec from the PDGA, with Marshall Street filling in
+only where we have nothing better yet.
 
 **Manufacturers** override the four flight numbers of the discs they list,
 and nothing else. A retailer copies its numbers from manufacturers, and can
@@ -123,8 +131,9 @@ changed, and where the two listings don't line up:
       not in Marshall Street's guide: Kahu 2026
       only in Marshall Street's guide: Kahu OS, Kahu XG
 
-A manufacturer's disc that isn't in Marshall Street's guide isn't added: it
-would have no id, image, category or stability grade. Here "Kahu 2026" is a
+A manufacturer's disc that isn't in Marshall Street's guide isn't added yet:
+the build has no way to give it an id, image, category or stability grade.
+That's the next limit to lift. Here "Kahu 2026" is a
 new run of the Kahu. A disc only in Marshall Street's guide keeps their
 numbers; RPM no longer lists the Kahu OS and Kahu XG.
 

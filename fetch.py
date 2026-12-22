@@ -18,7 +18,8 @@ from pathlib import Path
 
 # name -> (url, file under sources/). build_db.py has a parser for each name.
 SOURCES = {
-    # the retailer's flight guide: every disc it carries, and the base dataset
+    # a retailer's flight guide: our starting list of discs, and numbers no
+    # better source has yet
     "marshall": ("https://www.marshallstreetdiscgolf.com/flightguide", "marshall/flightguide.html"),
     # every disc the PDGA has approved, with its measured specs; no flight numbers
     "pdga": ("https://www.pdga.com/technical-standards/equipment-certification/discs/export", "pdga/discs.csv"),
