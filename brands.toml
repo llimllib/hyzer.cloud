@@ -10,6 +10,8 @@
 #            legal or distributor name, and there can be several. Empty if
 #            none of its discs are approved.
 #   website  the brand's own site, once a source has been read from it
+#   trydiscs the brand's name at Try Discs, where it isn't ours. Only
+#            check_trydiscs.py reads it.
 #   colors   [background, text] on the chart. Defaults to Marshall Street's
 #            colors for the brand; brands they don't have need their own.
 #   lineage  what we know of who makes the brand's discs, or who it's related
@@ -29,6 +31,7 @@ colors = ["#1E3A8A", "#FFFFFF"]
 
 [brands.AquaFlight]
 pdga = ["AquaFlight Discs"]
+trydiscs = "AquaFlight Discs"
 
 [brands."Arsenal Discs"]
 pdga = ["Arsenal Discs"]
@@ -41,6 +44,7 @@ source = "marshall"
 
 [brands."Axiom Discs"]
 pdga = ["Axiom Discs"]
+trydiscs = "Axiom"
 
 [[brands."Axiom Discs".lineage]]
 with = "MVP"
@@ -54,6 +58,7 @@ source = "maintainer's recollection, unverified"
 
 [brands."Bernoulli Disc Golf"]
 pdga = ["Bernoulli"]
+trydiscs = "Bernoulli"
 
 [brands.Birdie]
 pdga = ["Birdie"]
@@ -87,6 +92,7 @@ source = "pdga"
 
 [brands."Daredevil Discs"]
 pdga = ["Daredevil Discs"]
+trydiscs = "Daredevil"
 
 [brands."Dino Discs"]
 pdga = ["ABC Discs"]
@@ -122,6 +128,7 @@ pdga = ["Disctroyer OÜ"]
 
 [brands.Divergent]
 pdga = ["Divergent Discs"]
+trydiscs = "Divergent Discs"
 
 [brands."Doomsday Discs"]
 pdga = ["Doomsday Discs"]
@@ -138,6 +145,7 @@ pdga = ["Elevation Disc Golf"]
 
 [brands."Finish Line"]
 pdga = ["Finish Line Discs"]
+trydiscs = "Finish Line Discs"
 
 [brands."Fly High Discs"]
 pdga = ["Fly High Discs"]
@@ -176,15 +184,19 @@ pdga = ["Latitude 64"]
 
 [brands.Legacy]
 pdga = ["Legacy Discs"]
+trydiscs = "Legacy Discs"
 
 [brands.Lightning]
 pdga = ["Lightning Discs"]
+trydiscs = "Lightning Discs"
 
 [brands."Lone Star Discs"]
 pdga = ["Lone Star Disc"]
+trydiscs = "Lone Star Disc"
 
 [brands."Løft Discs"]
 pdga = ["Løft Discs"]
+trydiscs = "Loft Discs"
 
 [brands.MVP]
 pdga = ["MVP Disc Sports"]
@@ -202,6 +214,7 @@ pdga = ["Mint Discs"]
 
 [brands."Momentum Disc Golf"]
 pdga = ["Momentum Disc Golf AB"]
+trydiscs = "Momentum Discs"
 colors = ["#6A0DAD", "#FFFFFF"]
 
 [brands."Neptune Discs"]
@@ -219,6 +232,7 @@ pdga = ["Prodiscus"]
 
 [brands.RPM]
 pdga = ["RPM Discs/Disc Golf Aotearoa"]
+trydiscs = "RPM Discs"
 website = "https://www.rpmdiscs.com/"
 
 [brands."Reptilian Disc Golf"]
@@ -243,6 +257,7 @@ source = "pdga"
 
 [brands.Storm]
 pdga = ["Storm Disc Golf"]
+trydiscs = "Storm Disc Golf"
 
 [brands.Streamline]
 pdga = ["Streamline Discs"]
@@ -267,9 +282,11 @@ pdga = ["Vibram Disc Golf"]
 
 [brands.Viking]
 pdga = ["Viking Discs (IP-Agency Finland Oy)"]
+trydiscs = "Viking Discs"
 
 [brands."Westside Discs"]
 pdga = ["Westside Golf Discs"]
+trydiscs = "Westside"
 
 [brands."Wild Discs"]
 pdga = ["Wild Discs"]

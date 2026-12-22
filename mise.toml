@@ -26,3 +26,7 @@ run = "python build_json.py"
 [tasks.lint]
 description = "lint the javascript code"
 run = "oxlint static"
+
+[tasks.check-trydiscs]
+description = "compare discs.db against the Try Discs catalog; prints what to check, changes nothing"
+run = "python check_trydiscs.py"

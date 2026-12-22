@@ -176,3 +176,22 @@ where m.source = 'marshall' and s.source != 'marshall'
    Marshall Street's name, as `INNOVA_NAMES` does for Innova's Aviars, and
    fail if a rename stops matching. The build fails if two of a
    manufacturer's discs match one of Marshall Street's.
+
+## Cross-checking against Try Discs
+
+[Try Discs](https://trydiscs.com) keeps a hand-maintained catalog of about
+2,200 discs, with manufacturers' flight numbers and PDGA specs, and has given
+us an API key. Their terms let us cache their data but not republish it, so
+it is never a source: nothing of theirs is committed, and the build doesn't
+read it.
+
+`mise run check-trydiscs` (`check_trydiscs.py`) compares `discs.db` against
+their catalog and prints, by brand, the discs whose flight numbers or specs
+differ from theirs, our discs they don't list, and their current molds we
+don't chart, then a table of brands by how much a better source would fix.
+It caches the catalog in `cache/`, gitignored, for a week; `--fetch`
+refetches. It needs `TRY_DISCS_KEY`, from `mise.local.toml`.
+
+What it prints is a list of things to check. Fix each from a source we can
+commit (a manufacturer's page, the PDGA, `molds.toml`), never by copying
+their numbers.
