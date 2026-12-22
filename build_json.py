@@ -23,9 +23,8 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
-# the columns the site shows. discs.db also carries Marshall Street's stock
-# counts (in_stock_products, in_stock_choices, on_sale), which this site has no
-# business reporting, and description, which goes to its own file below.
+# the columns the site shows. discs.db also carries description, which goes to
+# its own file below.
 COLUMNS = """id, brand, model, pdga_model, category, speed, glide, turn, fade,
     stability, stability_group, out_of_production,
     bg_color, text_color, link, image, diameter_cm, height_cm, rim_depth_cm,

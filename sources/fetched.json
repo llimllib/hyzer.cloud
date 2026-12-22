@@ -1,26 +1,26 @@
 {
   "innova": {
-    "fetched": "2026-11-14T03:08:06+00:00",
+    "fetched": "2026-12-22T13:25:42+00:00",
     "file": "innova/disc-comparison.html",
-    "sha256": "ac556d4ba0729449a270a901cc820ce28790edc14f94786a8987a66893ad051b",
+    "sha256": "81c9c5082ac809a920279b256b4db7c413fbc189975063b2bffcb86a62cdb9dd",
     "url": "https://www.innovadiscs.com/disc-golf-discs/disc-comparison/"
   },
   "marshall": {
-    "fetched": "2026-11-14T03:01:35+00:00",
+    "fetched": "2026-12-22T13:25:39+00:00",
     "file": "marshall/flightguide.html",
-    "sha256": "207db15ab40089940acc11219d9c10f95e1cac92d4bd82fb063086d1448c49dd",
+    "sha256": "9ce077aa851f35c35649697afd887dcac58858211f0a9b48dfc3ba3f208d5512",
     "url": "https://www.marshallstreetdiscgolf.com/flightguide"
   },
   "pdga": {
-    "fetched": "2026-11-14T03:01:35+00:00",
+    "fetched": "2026-12-22T13:25:40+00:00",
     "file": "pdga/discs.csv",
-    "sha256": "4696272a975153988dc0f59439faafbf6f64a0d7ac0fb923ddea3fb8a330ee85",
+    "sha256": "99bd551f9b8a4f206361420baec29bfeeb5540a1390308927af4f87ff0cf4434",
     "url": "https://www.pdga.com/technical-standards/equipment-certification/discs/export"
   },
   "rpm": {
-    "fetched": "2026-11-14T03:01:41+00:00",
+    "fetched": "2026-12-22T13:25:47+00:00",
     "file": "rpm/disc-golf-discs.html",
-    "sha256": "380015b5be0334397a9bb2ae243171369877aa596660af7544d35cb83d382520",
+    "sha256": "be39e23b56dd6153bf68a599bafa5c63298ab38ccb4a2d409f26f1a196719359",
     "url": "https://www.rpmdiscs.com/disc-golf-discs/"
   }
 }

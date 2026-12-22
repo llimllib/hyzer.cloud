@@ -5,9 +5,7 @@ Marshall Street's flight guide is the base dataset: every disc in discs.db is
 one of theirs. It holds one `div.disc-item` per disc, with all of its data in
 data-* attributes. The disc's position in the chart gives its Marshall Street
 stability grade (the `stab-X` column, A = very overstable ... Q = very
-understable) and speed row. The page also embeds a snapshot of their stock,
-keyed by a slug of the model name with no brand, which is joined in by model
-name on a best-effort basis.
+understable) and speed row.
 
 A retailer copies flight numbers from manufacturers, and sometimes gets them
 wrong or doesn't pick up a revision, so a manufacturer's own page overrides
@@ -104,29 +102,22 @@ def slug(s):
     return re.sub(r"[^a-z0-9]", "", s.lower().replace("+", "plus"))
 
 
-def marshall_stock(text):
-    """The stock snapshot embedded in the page, in the flightGuideSettings
-    object a script assigns."""
-    marker = "var flightGuideSettings = "
-    start = text.find(marker)
-    if start < 0:
-        return {}
-    settings, _ = json.JSONDecoder().raw_decode(text, start + len(marker))
-    models = settings.get("catalogSnapshot", {}).get("models", {})
-    return {slug(k): v for k, v in models.items()}
-
-
 def iso_date(s):
     if not s:
         return None
-    return datetime.strptime(s, "%b %d, %Y").date().isoformat()
+    # Marshall Street has written both "Jan 12, 2014" and "12-Jan-14"
+    for fmt in ("%b %d, %Y", "%d-%b-%y"):
+        try:
+            return datetime.strptime(s, fmt).date().isoformat()
+        except ValueError:
+            pass
+    raise ValueError(f"unrecognized date {s!r}")
 
 
 def parse_marshall(path):
     text = path.read_text()
     parser = FlightGuideParser()
     parser.feed(text)
-    stock = marshall_stock(text)
 
     rows = []
     for a, pos in parser.discs:
@@ -136,12 +127,6 @@ def parse_marshall(path):
         # from the model name; others like "Kaxe (Old - OOP)" are left alone
         oop = bool(re.search(r"\bOOP\b", title))
         model = re.sub(r"\s*\(OOP\)\s*", " ", title, flags=re.I).strip()
-
-        st = None
-        for candidate in (title, model, pdga_model):
-            if candidate and slug(candidate) in stock:
-                st = stock[slug(candidate)]
-                break
 
         rows.append(
             {
@@ -166,9 +151,6 @@ def parse_marshall(path):
                 "rim_thickness_cm": num(a.get("data-rim_thickness")),
                 "max_weight_g": num(a.get("data-max_weight")),
                 "pdga_approved_date": iso_date(a.get("data-approved_date")),
-                "in_stock_products": st["products"] if st else None,
-                "in_stock_choices": st["choices"] if st else None,
-                "on_sale": st["onSale"] if st else None,
                 "description": unescape(a.get("data-disc_desc") or "").strip() or None,
                 "link": a.get("data-link") or None,
                 "image": a.get("data-pic") or None,
@@ -620,9 +602,6 @@ CREATE TABLE discs (
     max_weight_g REAL,
     pdga_approved_date TEXT,        -- ISO 8601 date
     -- the specs above are the PDGA's for linked discs, Marshall Street's otherwise
-    in_stock_products INTEGER,      -- Marshall Street's stock, matched by model name only
-    in_stock_choices INTEGER,
-    on_sale INTEGER,
     description TEXT,               -- HTML
     link TEXT,
     image TEXT,
