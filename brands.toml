@@ -161,6 +161,15 @@ pdga = ["Hooligan Discs"]
 pdga = ["Cheengz/Hyperflite"]
 colors = ["#FF6600", "#FFFFFF"]
 
+[brands."Hyzer Bomb"]
+pdga = ["Millennium Golf Discs"]
+colors = ["#B22222", "#FFFFFF"]
+
+[[brands."Hyzer Bomb".lineage]]
+with = "Millennium"
+note = "its discs, the Moab, Mortar, Sabot, Marksman and Veteran, are approved under Millennium Golf Discs but marketed as Hyzer Bomb's"
+source = "pdga; marketing checked by hand, 2026-12"
+
 [brands."Infinite Discs"]
 pdga = ["Infinite Discs"]
 
@@ -322,6 +331,10 @@ pdga = ["Yikun Discs"]
 "Other | Tyrant" = "Reptilian Disc Golf"
 "Other | Ultra" = "Birdie"
 "Other | Zeal" = "Universal Play"
+# approved under Millennium Golf Discs, and marketed as Hyzer Bomb's
+"Millennium | Moab" = "Hyzer Bomb"
+"Millennium | Mortar" = "Hyzer Bomb"
+"Millennium | Sabot" = "Hyzer Bomb"
 # approved under MVP Disc Sports (21-72), and sold as MVP's
 "Axiom Discs | Uplink" = "MVP"
 "Gateway | Air Strike" = "Arsenal Discs"
