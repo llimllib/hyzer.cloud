@@ -8,17 +8,17 @@
 # discs with no PDGA approval, checked by hand, so that the build's report of
 # unlinked discs shows only new ones
 not_approved = [
-    "Axiom Discs | Balance",            # only prototypes of the Simon Line Balance are approved
-    "Dino Discs | Allosaurus",          # only the Brachiosaurus and Stegosaurus are approved, as ABC variants
+    # "Dino Discs has not completed the PDGA approval process since their
+    # products are marketed more toward kids"; the Brachiosaurus and
+    # Stegosaurus are approved only as ABC's Flying Squirrel and Mission
+    "Dino Discs | Allosaurus",
     "Dino Discs | Diplodocus",
     "Dino Discs | Pterodactyl",
     "Dino Discs | Spinosaurus",
     "Dino Discs | Triceratops",
     "Dino Discs | Tyrannosaurus Rex",
-    "Doomsday Discs | Bologna",
-    "Doomsday Discs | Cardiac Arrest",
-    "Prodigy | P Model S",
-    "RPM | Kahu OS",
+    "Doomsday Discs | Bologna",         # super-floppy, and not certified
+    "Doomsday Discs | Cardiac Arrest",  # shaped like a heart
 ]
 
 # discs approved under a name, or a manufacturer, the build can't find; as
@@ -29,6 +29,14 @@ not_approved = [
 "Stokely Discs | Precision" = "CHING Disc Golf | Precision"
 # the original Tank, 2/1/0/2; Millennium's own Tank - Panzer is a different disc
 "Millennium | Tank" = "CHING Sports | Tank"
+
+# RPM: "The Kāhu is also available in extra glide & over stable variants",
+# so the OS is the Kahu mold, as the XG is
+"RPM | Kahu OS" = "RPM Discs/Disc Golf Aotearoa | Kahu (DGD2)"
+# the disc Simon Lizotte throws, approved three times as prototypes. The PDGA
+# approves prototypes for play. The second and third share a date; the third
+# is the latest
+"Axiom Discs | Balance" = "Axiom Discs | Simon Line Balance (Prototype_3)"
 
 # where the build would choose a different approval. Marshall Street's specs
 # for these are another approval's, which misleads the build
