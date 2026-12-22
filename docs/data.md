@@ -127,9 +127,25 @@ to a retool approved since the one they were linked to.
 
 `molds.toml` covers the rest: links the build can't find, like Yikun's
 discs, approved under English names that Marshall Street doesn't use, or
-discs approved under another company; and discs checked by hand and found
-not to be approved, so that the build's report of unlinked discs shows only
-new ones.
+discs approved under another company; and, in its `[approval]` table,
+discs checked by hand and found not to be approved, so that the build's
+report of unlinked discs shows only new ones.
+
+Each disc's `discs.approval` says which it is:
+
+| status         | meaning                                              | set by       |
+|----------------|------------------------------------------------------|--------------|
+| `approved`     | linked to a PDGA approval                            | the build    |
+| `prototype`    | on sale ahead of an approval that's expected         | `molds.toml` |
+| `refused`      | submitted and turned down                            | `molds.toml` |
+| `not approved` | not approved, and not expected to be: never submitted, or can't be | `molds.toml` |
+| null           | not linked, and not checked                          |              |
+
+Each `[approval]` entry has a note of what we know and where it comes
+from. The PDGA approves prototypes for play, so a disc approved as
+"(Prototype)" is approved. The build still tries to link the discs in
+`[approval]`, and fails if one links: that's how a prototype's approval
+gets noticed, and how a disc listed by mistake is caught.
 
 In October 2026 linking corrected Marshall Street's specs for three discs
 they'd taken from another company's disc of the same name (Yikun's Crossbow

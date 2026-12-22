@@ -28,7 +28,7 @@ from pathlib import Path
 COLUMNS = """id, brand, model, pdga_model, category, speed, glide, turn, fade,
     stability, stability_group, out_of_production,
     bg_color, text_color, image, diameter_cm, height_cm, rim_depth_cm,
-    rim_thickness_cm, max_weight_g, pdga_approved_date"""
+    rim_thickness_cm, max_weight_g, pdga_approved_date, approval"""
 
 # the order the chart draws discs in, fastest and most overstable first. The
 # frontend relies on it: filtering the array preserves it, so app.js never sorts.

@@ -5,22 +5,32 @@
 # identical specs and approval date. This file covers the rest, as
 # "Brand | Model" the way discs.db has them.
 
-# discs with no PDGA approval, checked by hand, so that the build's report of
-# unlinked discs shows only new ones
-not_approved = [
-    # "Dino Discs has not completed the PDGA approval process since their
-    # products are marketed more toward kids" (Infinite Discs, infinitediscs.com,
-    # 2026-12); the Brachiosaurus and
-    # Stegosaurus are approved only as ABC's Flying Squirrel and Mission
-    "Dino Discs | Allosaurus",
-    "Dino Discs | Diplodocus",
-    "Dino Discs | Pterodactylus",
-    "Dino Discs | Spinosaurus",
-    "Dino Discs | Triceratops",
-    "Dino Discs | Tyrannosaurus Rex",
-    "Doomsday Discs | Bologna",         # super-floppy, and not certified
-    "Doomsday Discs | Cardiac Arrest",  # shaped like a heart
-]
+# discs checked by hand and found to have no PDGA approval, and why:
+#
+#   prototype      on sale ahead of an approval that's expected
+#   refused        submitted to the PDGA and turned down
+#   not approved   not approved, and not expected to be: never submitted, or
+#                  can't be
+#
+# with a note of what we know and where it comes from. The build still tries
+# to link each of these, and fails if one links: that's how a prototype's
+# approval gets noticed. Discs neither linked nor listed here are unknown.
+[approval]
+"Gateway | Chisel" = { status = "prototype", note = "Gateway sells it as a prototype; the PDGA's list has no Chisel as of 2026-12-22" }
+
+# "Dino Discs has not completed the PDGA approval process since their
+# products are marketed more toward kids" (Infinite Discs, infinitediscs.com,
+# 2026-12). The Brachiosaurus and Stegosaurus are approved only as ABC's
+# Flying Squirrel (21-74) and Mission (21-75)
+"Dino Discs | Allosaurus" = { status = "not approved", note = "Dino Discs hasn't sought PDGA approval (Infinite Discs)" }
+"Dino Discs | Diplodocus" = { status = "not approved", note = "Dino Discs hasn't sought PDGA approval (Infinite Discs)" }
+"Dino Discs | Pterodactylus" = { status = "not approved", note = "Dino Discs hasn't sought PDGA approval (Infinite Discs)" }
+"Dino Discs | Spinosaurus" = { status = "not approved", note = "Dino Discs hasn't sought PDGA approval (Infinite Discs)" }
+"Dino Discs | Triceratops" = { status = "not approved", note = "Dino Discs hasn't sought PDGA approval (Infinite Discs)" }
+"Dino Discs | Tyrannosaurus Rex" = { status = "not approved", note = "Dino Discs hasn't sought PDGA approval (Infinite Discs)" }
+
+"Doomsday Discs | Bologna" = { status = "not approved", note = "super-floppy, and not certified; also sold as the Baloney" }
+"Doomsday Discs | Cardiac Arrest" = { status = "not approved", note = "shaped like a heart; flies, very understable" }
 
 # discs approved under a name, or a manufacturer, the build can't find; as
 # "PDGA manufacturer | PDGA model"

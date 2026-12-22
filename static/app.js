@@ -716,7 +716,7 @@ function detailCard(d, desc) {
     ["Rim depth", d.rim_depth_cm && `${d.rim_depth_cm} cm`],
     ["Rim thickness", d.rim_thickness_cm && `${d.rim_thickness_cm} cm`],
     ["Max weight", d.max_weight_g && `${d.max_weight_g} g`],
-    ["PDGA approved", d.pdga_approved_date],
+    ["PDGA approved", APPROVAL[d.approval] ?? d.pdga_approved_date],
     ["Out of production", d.out_of_production ? "yes" : null],
   ].filter(([, v]) => v);
   // Marshall Street's per-disc image is a flight curve derived from these same
@@ -732,6 +732,15 @@ function detailCard(d, desc) {
     ${desc ? `<p>${esc(desc)}</p>` : ""}
     <p><a href="${esc(tryDiscsUrl(d))}" target="_blank" rel="noopener">View at Try Discs →</a></p>`;
 }
+
+// what the card says of a disc the PDGA hasn't approved, by discs.approval. An
+// approved disc shows its approval date; one with no status shows Marshall
+// Street's date, if they have one
+const APPROVAL = {
+  prototype: "no; a prototype, not yet approved",
+  refused: "no; refused approval",
+  "not approved": "no",
+};
 
 // a search rather than a product page: Try Discs' product URLs come from their
 // own names, which differ from ours for about one disc in fourteen, and their

@@ -438,6 +438,10 @@ PDGA_SPECS = {
     "max_weight_g": "max_weight_g",
     "pdga_approved_date": "approved_date",
 }
+# why a disc isn't approved, as molds.toml's [approval] gives it; a disc
+# linked to an approval is "approved", and one neither linked nor listed has
+# no status
+APPROVAL_STATUSES = ("prototype", "refused", "not approved")
 # how the PDGA marks a mold approved again after retooling, in parentheses
 # or as one of a parenthesis's comma-separated parts: "Alien (new)", "Kiwi
 # (DGD1, retooled)", "Assassin (retool 2)", "FD2 (retooled Fairway Driver)",
@@ -560,26 +564,41 @@ def link_pdga(discs, pdga, brands, molds):
         by_maker[r["manufacturer"]].append(r)
 
     links = molds.get("link", {})
-    not_approved = set(molds.get("not_approved", []))
+    listed = molds.get("approval", {})
     index = disc_index(discs)
-    if stale := sorted((set(links) | not_approved) - set(index)):
+    if stale := sorted((set(links) | set(listed)) - set(index)):
         raise ValueError(f"molds.toml: no disc, or more than one, is {', '.join(map(repr, stale))}")
-    keys = {id(d): k for k, d in index.items() if k in links or k in not_approved}
+    if both := sorted(set(links) & set(listed)):
+        raise ValueError(f"molds.toml: {', '.join(map(repr, both))} both linked and in [approval]")
+    for key, a in listed.items():
+        if a.get("status") not in APPROVAL_STATUSES or not a.get("note"):
+            raise ValueError(f"molds.toml: {key!r} needs a status, one of {', '.join(APPROVAL_STATUSES)}, and a note")
+    keys = {id(d): k for k, d in index.items() if k in links or k in listed}
     for key, to in links.items():
         if tuple(to.split(" | ", 1)) not in by_key:
             raise ValueError(f"molds.toml: {key!r} links to {to!r}, which the PDGA doesn't list")
 
-    found, ambiguous, unlinked, changed = Counter(), [], [], []
+    found, ambiguous, unlinked, changed, now_approved = Counter(), [], [], [], []
     approvals = {}
     for d in discs:
         key = keys.get(id(d), f"{d['brand']} | {d['model']}")
-        if key in not_approved:
-            found["not approved"] += 1
-            continue
+        d["approval"] = None
         if key in links:
             r, how = by_key[tuple(links[key].split(" | ", 1))], "molds.toml"
         else:
             r, how = find_approval(d, [r for m in brands[d["brand"]]["pdga"] for r in by_maker[m]])
+        # a disc molds.toml says isn't approved is still looked for, so that
+        # an approval since, or a mistake in the list, gets noticed
+        if key in listed:
+            status = listed[key]["status"]
+            if r is not None:
+                now_approved.append(f"{key}, listed as {status}: {r['model']} ({r['approved_date']}), by {how}")
+            elif how:
+                now_approved.append(f"{key}, listed as {status}: maybe {' / '.join(c['model'] for c in how)}")
+            else:
+                d["approval"] = status
+                found[status] += 1
+            continue
         if r is None:
             if how:
                 ambiguous.append(f"{key}: {' / '.join(c['model'] for c in how)}")
@@ -611,17 +630,18 @@ def link_pdga(discs, pdga, brands, molds):
 
     for d, key, r, how in approvals.values():
         found[how] += 1
+        d["approval"] = "approved"
         diff = [k for k, col in PDGA_SPECS.items() if d[k] is not None and d[k] != r[col]]
         if diff:
             changed.append(f"{key}: {', '.join(f'{k} {d[k]} -> {r[PDGA_SPECS[k]]}' for k in diff)}")
         d.update({k: r[col] for k, col in PDGA_SPECS.items()})
         d.update(pdga_manufacturer=r["manufacturer"], pdga_model=r["model"], certification_number=r["certification_number"])
 
-    linked = sum(n for how, n in found.items() if how != "not approved")
-    print(f"pdga: linked {linked} of {len(discs)} discs to their approval; {found['not approved']} aren't approved")
+    statuses = {s: found.pop(s, 0) for s in APPROVAL_STATUSES}
+    print(f"pdga: linked {len(approvals)} of {len(discs)} discs to their approval")
     for how, n in sorted(found.items()):
-        if how != "not approved":
-            print(f"  by {how}: {n}")
+        print(f"  by {how}: {n}")
+    print(f"  not approved, by molds.toml: {', '.join(f'{n} {s}' for s, n in statuses.items())}")
     if retooled:
         print(f"  followed to the mold's newest retool: {len(retooled)}")
         for line in retooled:
@@ -635,7 +655,12 @@ def link_pdga(discs, pdga, brands, molds):
         for line in ambiguous:
             print(f"    {line}")
     if unlinked:
-        print(f"  not linked; link them in molds.toml, or mark them not_approved: {', '.join(unlinked)}")
+        print(f"  not linked; link them in molds.toml, or add them to its [approval]: {', '.join(unlinked)}")
+    if now_approved:
+        lines = "\n".join(f"  {line}" for line in now_approved)
+        raise ValueError(
+            f"molds.toml: discs in [approval] that match a PDGA approval; take them out of it, or link them:\n{lines}"
+        )
 
 SCHEMA = """
 CREATE TABLE discs (
@@ -660,6 +685,8 @@ CREATE TABLE discs (
     rim_thickness_cm REAL,
     max_weight_g REAL,
     pdga_approved_date TEXT,        -- ISO 8601 date
+    approval TEXT,                  -- approved (linked), or from molds.toml: prototype, refused, not approved;
+                                    -- null if unknown
     -- the specs above are the PDGA's for linked discs, Marshall Street's otherwise
     description TEXT,               -- HTML
     link TEXT,
@@ -839,6 +866,8 @@ def main():
                for k, b in config["brands"].items() for e in b.get("lineage", [])]  # fmt: skip
     if lineage:
         insert(db, "brand_lineage", lineage)
+    for d in discs:
+        d.setdefault("approval", None)
     insert(db, "discs", discs)
     insert(db, "sources", [{"name": k, **v} for k, v in manifest.items()])
     insert(db, "source_numbers", numbers)
