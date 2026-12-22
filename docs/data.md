@@ -1,11 +1,16 @@
 # Where the disc data comes from
 
-The chart is built from web pages. A disc's flight numbers belong to its
-manufacturer and its specs to the PDGA, so those are the sources we trust.
-The project started from a retailer's flight guide because it lists
-hundreds of discs in one page; it got us going, and we're replacing it
-source by source. Three scripts turn those pages into the JSON the site
-loads:
+The chart is built from web pages, taking each kind of data from the best
+source there is for it:
+
+- **which discs to chart** from retailers: they list what's actually for
+  sale. We started from one retailer's flight guide; more are to come.
+- **flight numbers** from the manufacturer, where it publishes a clean,
+  current list. Not all do (Discraft doesn't), so elsewhere they come from
+  retailers, which copy them from manufacturers and sometimes get them wrong.
+- **specs** from the PDGA.
+
+Three scripts turn those pages into the JSON the site loads:
 
     fetch.py        the web    -> sources/            downloads, the only step that uses the network
     build_db.py     sources/   -> discs.db            parses and merges
@@ -32,9 +37,9 @@ fetch. `build_db.py` copies it into the `sources` table of `discs.db`.
 convenient way to get a few hundred mold names and numbers at once. Today
 every disc in `discs.db` is still one of theirs, with their id, stability
 grade (A–Q) and category, but that's a limit of the build as it stands, not
-a rule: the aim is that every number on the chart comes from the disc's
-manufacturer and every spec from the PDGA, with Marshall Street filling in
-only where we have nothing better yet.
+a rule. Its numbers stand only where no manufacturer publishes better ones,
+and once we read a second retailer, the discs where the two disagree are the
+ones to check by hand: retailers that agree may only have copied each other.
 
 **Manufacturers** override the four flight numbers of the discs they list,
 and nothing else. A retailer copies its numbers from manufacturers, and can
