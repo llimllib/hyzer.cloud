@@ -59,8 +59,9 @@ Things to know about it:
   Champion Discs", "RPM Discs/Disc Golf Aotearoa".
 - Model names carry aliases and codes in parentheses: "Kahu (DGD2)",
   "Piwakawaka (MR1, originally Arcturus)".
-- A retooled mold is approved again, as a row of its own: "Kiwi (DGD1,
-  retooled)".
+- A retooled mold is approved again, as a row of its own, marked in
+  several ways: "Kiwi (DGD1, retooled)", "Alien (new)", "Assassin
+  (retool 2)", "Voodoo (revised)", "DD2 (2025)", "New M1", "(New) F3".
 - Manufacturer and model together are unique; the certification number
   isn't quite (23-46 is both Compound's Barb and Discmania's MD5).
 - "Last Year Production" is empty for every disc.
@@ -112,6 +113,17 @@ When more than one approval matches, it prefers one named exactly as the
 disc is, then the one Marshall Street's approval date points at, then,
 when they're all one mold approved again after retooling (DD2, DD2 (new),
 DD2 (2025)), the latest.
+
+Marshall Street usually names a mold's first approval, so the build then
+follows each disc to its mold's newest retool: the Alien to Alien (new),
+the M1 to New M1. A retool is an approval named as the disc's is, before
+any parentheses, with a retool marker (see above); "Chief OS" and "D2 V2
+(retooled D2)" are molds of their own. A disc isn't followed when another
+disc is linked to a newer approval of its mold: Marshall Street then sells
+both, as the Andro C and Andro C (Retooled), and this one is the old mold.
+Nor when two retools share the newest date, or when `molds.toml` links it.
+The build lists every disc it follows. In December 2026 it moved 30 discs
+to a retool approved since the one they were linked to.
 
 `molds.toml` covers the rest: links the build can't find, like Yikun's
 discs, approved under English names that Marshall Street doesn't use, or

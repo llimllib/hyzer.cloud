@@ -47,6 +47,10 @@ not_approved = [
 "Prodigy | H1 (V2)" = "Prodigy Disc | H1 (retooled H1)"
 # 14/5/0/2; Guru's Thor, whose specs Marshall Street has, is a 4/4/0/2 midrange
 "Viking | Thor" = "Viking Discs (IP-Agency Finland Oy) | Thunder God Thor"
+# today's Lynx is the IT renamed, as the PDGA's name for it says; the Lynx
+# approved in 1990 is a 24.1 cm disc. Marshall Street lists the IT too, so
+# the build takes the Lynx for an old mold and won't follow it to the new one
+"Innova | Lynx" = "Innova Champion Discs | Lynx (new) (renamed from IT - Innova Tech)"
 
 # named differently by the PDGA
 "ABC Discs | Money Putter" = "ABC Discs | Money"

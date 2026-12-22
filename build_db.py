@@ -438,8 +438,13 @@ PDGA_SPECS = {
     "max_weight_g": "max_weight_g",
     "pdga_approved_date": "approved_date",
 }
-# words in the PDGA's parentheses that aren't another name for the disc
-PDGA_NOT_NAMES = {"new", "retooled"}
+# how the PDGA marks a mold approved again after retooling, in parentheses
+# or as one of a parenthesis's comma-separated parts: "Alien (new)", "Kiwi
+# (DGD1, retooled)", "Assassin (retool 2)", "FD2 (retooled Fairway Driver)",
+# "DD2 (2025)". These aren't other names for the disc
+RETOOL = re.compile(r"new|retooled(\s.*)?|retool\s*\d*|revised|retest|(19|20)\d\d", re.I)
+# or in front: "New M1", "(New) F3"
+RETOOL_PREFIX = re.compile(r"^\s*(\(new\)|new)\s+", re.I)
 
 
 def name_slug(s):
@@ -460,7 +465,31 @@ def pdga_aliases(model):
 
 
 def pdga_names(model):
-    return {name_slug(n) for n in pdga_aliases(model)} - PDGA_NOT_NAMES - {""}
+    return {name_slug(n) for n in pdga_aliases(model) if not RETOOL.fullmatch(n)} - {""}
+
+
+def retool_parts(model):
+    """The mold an approval is of, as a slug with the retool markers removed,
+    and whether it had any. "Wombat 3 (New)" is the wombat3, retooled; "M3
+    (originally M2)" is the m3, not. Only what comes before the parentheses
+    names the mold, so "Chief OS" and "D2 V2 (retooled D2)" are molds of
+    their own, not the Chief and the D2."""
+    marked = bool(RETOOL_PREFIX.match(model))
+    rest = RETOOL_PREFIX.sub("", model)
+    for inner in re.findall(r"\(([^)]*)\)", rest):
+        marked |= any(RETOOL.fullmatch(p.strip()) for p in inner.split(","))
+    return name_slug(rest.split("(")[0]), marked
+
+
+def newer_retools(r, rows):
+    """The approvals among rows of r's mold retooled since r was approved,
+    newest first."""
+    mold = retool_parts(r["model"])[0]
+    newer = [
+        x for x in rows
+        if x["approved_date"] > r["approved_date"] and retool_parts(x["model"]) == (mold, True)
+    ]  # fmt: skip
+    return sorted(newer, key=lambda x: x["approved_date"], reverse=True)
 
 
 def disc_names(d):
@@ -541,6 +570,7 @@ def link_pdga(discs, pdga, brands, molds):
             raise ValueError(f"molds.toml: {key!r} links to {to!r}, which the PDGA doesn't list")
 
     found, ambiguous, unlinked, changed = Counter(), [], [], []
+    approvals = {}
     for d in discs:
         key = keys.get(id(d), f"{d['brand']} | {d['model']}")
         if key in not_approved:
@@ -556,6 +586,30 @@ def link_pdga(discs, pdga, brands, molds):
             else:
                 unlinked.append(key)
             continue
+        approvals[id(d)] = (d, key, r, how)
+
+    # Marshall Street, and so often the build, links a disc to its mold's
+    # first approval when the PDGA has approved a retooled mold since. Follow
+    # it to the newest, unless another disc is linked to a newer approval of
+    # the mold: then Marshall Street sells the two as different discs, as
+    # with the Andro C and Andro C (Retooled), and this one is the old mold
+    linked = {(r["manufacturer"], r["model"]) for _, _, r, _ in approvals.values()}
+    retooled = []
+    for i, (d, key, r, how) in approvals.items():
+        if how == "molds.toml":
+            continue
+        d_rows = [x for m in brands[d["brand"]]["pdga"] for x in by_maker[m]]
+        newer = newer_retools(r, d_rows)
+        if not newer or any((x["manufacturer"], x["model"]) in linked for x in newer):
+            continue
+        if len(newer) > 1 and newer[0]["approved_date"] == newer[1]["approved_date"]:
+            ambiguous.append(f"{key}: retooled as {' / '.join(x['model'] for x in newer)}")
+            continue
+        to = newer[0]
+        retooled.append(f"{key}: {r['model']} ({r['approved_date']}) -> {to['model']} ({to['approved_date']})")
+        approvals[i] = (d, key, to, how)
+
+    for d, key, r, how in approvals.values():
         found[how] += 1
         diff = [k for k, col in PDGA_SPECS.items() if d[k] is not None and d[k] != r[col]]
         if diff:
@@ -568,6 +622,10 @@ def link_pdga(discs, pdga, brands, molds):
     for how, n in sorted(found.items()):
         if how != "not approved":
             print(f"  by {how}: {n}")
+    if retooled:
+        print(f"  followed to the mold's newest retool: {len(retooled)}")
+        for line in retooled:
+            print(f"    {line}")
     if changed:
         print(f"  specs that differ from Marshall Street's: {len(changed)}")
         for line in changed:
