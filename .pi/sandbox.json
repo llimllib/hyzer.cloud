@@ -12,7 +12,9 @@
       "*.pdga.com",
       "pdga.com",
       "*.rpmdiscs.com",
-      "rpmdiscs.com"
+      "rpmdiscs.com",
+      "*.trydiscs.com",
+      "trydiscs.com"
     ]
   }
 }
