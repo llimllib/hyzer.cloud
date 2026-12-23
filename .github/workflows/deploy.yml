@@ -1,0 +1,42 @@
+name: deploy
+
+# Uploads static/ to the hyzer-cloud Space in nyc3, which Caddy on the
+# billmill.org droplet serves as hyzer.cloud (~/code/Newsite/ops/Caddyfile).
+# There's no CDN in front of the Space, so nothing needs purging.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# let a run in progress finish, so a deploy is never cancelled halfway
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      # static/data is committed, but rebuilding it here keeps it honest: if it
+      # has drifted from discs.db, the site gets the database's version
+      - run: python3 build_json.py
+      # the files keep their names when they change, so browsers are told to
+      # check back each time rather than cache them. A check that finds
+      # nothing new is a 304, which costs next to nothing
+      - name: Upload to the hyzer-cloud Space
+        run: |
+          aws s3 sync static/ s3://hyzer-cloud/ \
+            --endpoint-url https://nyc3.digitaloceanspaces.com \
+            --acl public-read \
+            --cache-control no-cache \
+            --delete
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.HYZER_CLOUD_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.HYZER_CLOUD_SECRET }}
+          # the aws cli wants a region, though Spaces ignores it
+          AWS_DEFAULT_REGION: us-east-1
