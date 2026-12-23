@@ -7,13 +7,17 @@
 #
 # One "Brand | Model" per line. A line starting with # is a comment. There is
 # no trailing comment syntax, because five models are named like "#1 Helix".
-# build_json.py fails if a line matches no disc, so typos surface at build
-# time. Trimming this file is the way to declutter the default view.
+# A mold may be listed more than once. build_json.py fails if a line matches
+# no disc, so typos surface at build time. Trimming this file is the way to
+# declutter the default view.
+#
+# Every shop's list leans toward what it stocks, so this takes the molds two
+# shops agree on, and adds what's being searched for now.
 
-# From OTB's "sort by popularity" listings, page one of each of their four
-# categories, saved in otb.txt. Molds appearing under several plastics or
-# signature runs are the most popular of all: Crave and Hex appeared four
-# times each, Insanity, Trail and Envy three.
+# On both Try Discs' list of their 100 most popular molds, which they sent us,
+# and OTB's "sort by popularity" listings, page one of each of their four
+# categories, saved in otb.txt. Try Discs' list leans toward MVP, Axiom and
+# Streamline, and OTB's toward Discraft.
 Axiom Discs | Bokeh
 Axiom Discs | Crave
 Axiom Discs | Envy
@@ -25,46 +29,27 @@ Axiom Discs | Proxy
 Axiom Discs | Pyro
 Axiom Discs | Rhythm
 Axiom Discs | Tempo
-Axiom Discs | Time-Lapse
 Discmania | DD1
 Discmania | Essence
 Discmania | FD
-Discmania | Instinct
-Discmania | Link
-Discmania | Origin
 Discmania | P2
-Discmania | Tactic
-Discraft | Anax
-Discraft | Avenger SS
 Discraft | Buzzz
 Discraft | Buzzz SS
-Discraft | Fierce
 Discraft | Focus
 Discraft | Force
-Discraft | Hades
 Discraft | Heat
 Discraft | Luna
-Discraft | Malta
 Discraft | Meteor
 Discraft | Nuke
-Discraft | Passion
 Discraft | Raptor
-Discraft | Roach
-Discraft | Sol
-Discraft | Stalker
-Discraft | Thrasher
-Discraft | Undertaker
-Discraft | Zeus
+Discraft | Scorch
+Discraft | Zone
 Dynamic Discs | Judge
-Dynamic Discs | Justice
-Dynamic Discs | Warden
 Innova | Aviar P&A
 Innova | Corvette
 Innova | Destroyer
 Innova | Eagle
 Innova | Firebird
-Innova | JK Pro Aviar-X
-Innova | KC Pro Aviar
 Innova | Leopard
 Innova | Leopard3
 Innova | Mako3
@@ -80,31 +65,59 @@ Innova | Thunderbird
 Innova | Toro
 Innova | Valkyrie
 Innova | Wraith
-Innova | Yeti Pro Aviar
 Kastaplast | Berg
-Kastaplast | Kaxe (Retooled)
-Kastaplast | Reko
-Kastaplast | Svea
 Latitude 64 | Diamond
 Latitude 64 | Grace
 Latitude 64 | Pure
 Latitude 64 | River
-MVP | Deflector
 MVP | Detour
 MVP | Glitch
 MVP | Photon
 MVP | Reactor
 MVP | Trail
 MVP | Wave
-Millennium | Draco
+Prodigy | M4
 Prodigy | PA3
 
-# Not on OTB's first pages, but among the molds Marshall Street stocked the
-# most variants of, which is its own measure of what sells. Listed separately
-# because that signal reflects one shop's buying.
-Discraft | Scorch
+# BEGIN most searched, written by update_popular.py
+# Try Discs' most searched molds of each type, December 2026
+# distance drivers
+MVP | Trail
+Innova | Destroyer
+Innova | Wraith
+Mint Discs | Hot Wing
+MVP | Wave
+Discmania | PD
+Innova | Mamba
+Climo Disc Golf | Apogee
+# fairway drivers
+Discmania | Premier Essence
+Axiom Discs | Bokeh
+Innova | Eagle
+Thought Space Athletics | Machina
+Doomsday Discs | Chemtrail
+Innova | Thunderbird
+MVP | Cypher
+Discmania | Essence
+Westside Discs | Underworld
+# midrange discs
+Innova | Fox
+Axiom Discs | Hex
+Thought Space Athletics | Vessel
+Climo Disc Golf | Coast
+Discraft | Buzzz
+Axiom Discs | Paradox
+Streamline | Echo
+MVP | Uplink
+Axiom Discs | Pyro
+MVP | Reactor
+# putters and approach discs
+Axiom Discs | Pixel
 Discraft | Zone
-Dynamic Discs | Escape
-Gateway | Wizard
-Prodigy | M4
-Westside Discs | Harp
+Axiom Discs | Envy
+MVP | Watt
+Discraft | Luna
+Innova | Toro
+Kastaplast | Berg
+Streamline | Autopilot
+# END most searched

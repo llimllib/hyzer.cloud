@@ -23,6 +23,10 @@ run = ["python fetch.py", "python build_db.py", "python build_json.py"]
 description = "rebuild static/data from discs.db"
 run = "python build_json.py"
 
+[tasks.popular]
+description = "refresh popular_molds.txt from Try Discs' most searched discs, then the JSON"
+run = ["python update_popular.py", "python build_json.py"]
+
 [tasks.lint]
 description = "lint the javascript code"
 run = "oxlint static"
