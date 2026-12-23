@@ -109,13 +109,21 @@ async function getJSON(url) {
   return res.json();
 }
 
-// buildMeta derives the values the filter controls need from the full dataset
-function buildMeta(discs) {
+// buildMeta derives the values the filter controls need from the full dataset.
+// popularBrands are listed first in the brand filter, the rest behind a toggle
+function buildMeta(discs, popularBrands) {
+  const popular = new Set(popularBrands);
   const brands = new Map();
   const categories = new Map();
   for (const d of discs) {
     // a brand's discs all share its colors, so any row's colors will do
-    const b = brands.get(d.brand) ?? { name: d.brand, count: 0, bg_color: d.bg_color, text_color: d.text_color };
+    const b = brands.get(d.brand) ?? {
+      name: d.brand,
+      count: 0,
+      bg_color: d.bg_color,
+      text_color: d.text_color,
+      popular: popular.has(d.brand),
+    };
     b.count++;
     brands.set(d.brand, b);
     if (d.category) {
@@ -141,6 +149,13 @@ function buildMeta(discs) {
   };
 }
 
+// brandCheck is a brand's checkbox in the brand filter; the less popular ones
+// are marked so filterBrandList can fold them away
+const brandCheck = (b) => `<label class="check${b.popular ? "" : " minor"}" data-name="${esc(b.name.toLowerCase())}">
+  <input type="checkbox" name="brand" value="${esc(b.name)}">
+  <span class="swatch" style="background:${esc(b.bg_color)};border-color:${esc(b.text_color)}"></span>
+  ${esc(b.name)}<span class="n">${b.count}</span></label>`;
+
 let meta;
 let allDiscs;
 // chart is whichever of the two charts is showing. The 3D one is a toy reached
@@ -153,22 +168,21 @@ let view = "2d";
 let chartEvents;
 
 async function init() {
-  allDiscs = await getJSON("data/discs.json");
-  meta = buildMeta(allDiscs);
+  let popularBrands;
+  [allDiscs, popularBrands] = await Promise.all([getJSON("data/discs.json"), getJSON("data/brands.json")]);
+  meta = buildMeta(allDiscs, popularBrands);
 
   $("#categories").innerHTML = meta.categories
     .map(
       (c) => `<label class="check"><input type="checkbox" name="category" value="${esc(c)}"> ${esc(catLabel(c))}</label>`,
     )
     .join("");
-  $("#brands").innerHTML = meta.brands
-    .map(
-      (b) => `<label class="check" data-name="${esc(b.name.toLowerCase())}">
-        <input type="checkbox" name="brand" value="${esc(b.name)}">
-        <span class="swatch" style="background:${esc(b.bg_color)};border-color:${esc(b.text_color)}"></span>
-        ${esc(b.name)}<span class="n">${b.count}</span></label>`,
-    )
-    .join("");
+  const minor = meta.brands.filter((b) => !b.popular);
+  $("#brands").innerHTML =
+    meta.brands.filter((b) => b.popular).map(brandCheck).join("") +
+    `<div id="other-brands" class="muted">Other brands</div>` +
+    minor.map(brandCheck).join("");
+  $("#more-brands").dataset.count = minor.length;
   buildSliders();
 
   const params = new URLSearchParams(location.search);
@@ -251,6 +265,10 @@ async function init() {
       drawLegend();
       saveURL();
     } else update();
+  });
+  $("#more-brands").addEventListener("click", () => {
+    allBrands = !allBrands;
+    filterBrandList($("#brand-search").value);
   });
   $("#clear-brands").addEventListener("click", () => {
     for (const cb of filters.querySelectorAll("[name=brand]:checked")) cb.checked = false;
@@ -424,15 +442,31 @@ function syncSlider(r) {
   box.classList.toggle("active", lo > min || hi < max);
 }
 
+// allBrands is whether the brand filter lists every brand, or only the popular
+// ones and any that are ticked
+let allBrands = false;
+
 // filterBrandList shows the brands matching text, and any that are ticked, so
-// the list never hides part of the selection. It runs when the text changes
-// rather than on every tick, or unticking a brand that doesn't match would
-// make it vanish from under the pointer
+// the list never hides part of the selection. With no text, the less popular
+// brands only show once the reader asks for them; a search looks through every
+// brand. It runs when the text or toggle changes rather than on every tick, or
+// unticking a brand would make it vanish from under the pointer
 function filterBrandList(text) {
   const t = text.trim().toLowerCase();
-  for (const label of $("#brands").children) {
-    label.hidden = !label.dataset.name.includes(t) && !label.querySelector("input").checked;
+  let minorShown = false;
+  for (const label of $("#brands").querySelectorAll(".check")) {
+    const minor = label.classList.contains("minor");
+    const show =
+      label.querySelector("input").checked ||
+      (t ? label.dataset.name.includes(t) : allBrands || !minor);
+    label.hidden = !show;
+    if (minor && show) minorShown = true;
   }
+  $("#other-brands").hidden = !minorShown;
+  const more = $("#more-brands");
+  more.hidden = Boolean(t);
+  more.textContent = allBrands ? "Show fewer brands" : `Show ${more.dataset.count} more brands`;
+  more.setAttribute("aria-expanded", allBrands);
 }
 
 // the generic words in brand names, which the search doesn't match on their own:

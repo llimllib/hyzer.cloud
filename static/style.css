@@ -227,6 +227,18 @@ select {
   overflow-y: auto;
 }
 
+/* divides the popular brands from the rest, once any of the rest are showing */
+#other-brands {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--grid);
+  font-size: 0.85em;
+}
+
+#more-brands {
+  align-self: flex-start;
+}
+
 .swatch {
   width: 12px;
   height: 12px;

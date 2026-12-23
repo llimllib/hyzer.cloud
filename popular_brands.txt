@@ -1,0 +1,24 @@
+# Popular brands: listed first in the brand filter, with the rest folded away
+# behind a "more brands" toggle.
+#
+# The site charts over 60 brands, but most readers only want the big ones, and
+# a list of all of them buries those. From data Try Discs sent us.
+#
+# One brand per line, named as in brands.toml. A line starting with # is a
+# comment. build_json.py fails if a line matches no disc.
+
+Axiom Discs
+Clash Discs
+DGA
+Discmania
+Discraft
+Dynamic Discs
+Innova
+Kastaplast
+Latitude 64
+MVP
+Prodigy
+Streamline
+Thought Space Athletics
+Trash Panda
+Westside Discs

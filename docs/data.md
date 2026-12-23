@@ -223,3 +223,17 @@ refetches. It needs `TRY_DISCS_KEY`, from `mise.local.toml`.
 What it prints is a list of things to check. Fix each from a source we can
 commit (a manufacturer's page, the PDGA, `molds.toml`), never by copying
 their numbers.
+
+## Popular molds and brands
+
+The default view labels only the molds in `popular_molds.txt` and draws the
+rest as ghosts; the brand filter lists the brands in `popular_brands.txt`
+first and folds the rest away. `build_json.py` reads both, and fails on a
+line that matches no disc.
+
+Most of `popular_molds.txt` is edited by hand. The section between its
+`BEGIN most searched` and `END most searched` lines is written by
+`mise run popular` (`update_popular.py`), from the ten most searched molds of
+each type on [Try Discs](https://trydiscs.com/best-disc-golf-discs?view=most-searched)
+over the last 30 days. Only the mold names are kept, not the page. It prints
+the molds we don't chart, which are discs to look into adding.

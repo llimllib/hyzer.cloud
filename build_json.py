@@ -6,12 +6,14 @@ two files static/data/ serves:
 
     discs.json         every disc, except its description
     descriptions.json  descriptions as plain text, keyed by disc id
+    brands.json        the popular brands, which the brand filter lists first
 
 Descriptions are two thirds of the database and are only needed when a disc is
 clicked, so they're kept apart and fetched on demand. They're stored as HTML
 but only ever displayed as text, so the markup is stripped here.
 
-popular_molds.txt marks the discs the default view labels; see that file.
+popular_molds.txt marks the discs the default view labels, and
+popular_brands.txt the brands the filter lists first; see those files.
 
 Usage: build_json.py [db] [outdir]
 """
@@ -114,12 +116,20 @@ def load_popular(path):
     return molds
 
 
+def load_lines(path):
+    """Read a one-item-per-line list, skipping blanks and # comments."""
+    lines = (line.strip() for line in path.read_text().splitlines())
+    return [line for line in lines if line and not line.startswith("#")]
+
+
 def main():
     here = Path(__file__).parent
     db_path = Path(sys.argv[1]) if len(sys.argv) > 1 else here / "discs.db"
     outdir = Path(sys.argv[2]) if len(sys.argv) > 2 else here / "static" / "data"
     popular_path = here / "popular_molds.txt"
     popular = load_popular(popular_path)
+    brands_path = here / "popular_brands.txt"
+    popular_brands = load_lines(brands_path)
 
     db = sqlite3.connect(db_path)
     db.row_factory = sqlite3.Row
@@ -142,6 +152,8 @@ def main():
     if unmatched := popular - {(d["brand"], d["model"]) for d in discs}:
         listing = "\n".join(f"  {b} | {m}" for b, m in sorted(unmatched))
         sys.exit(f"{popular_path}: {len(unmatched)} molds match no disc:\n{listing}")
+    if unmatched := set(popular_brands) - {d["brand"] for d in discs}:
+        sys.exit(f"{brands_path}: no discs from {', '.join(sorted(unmatched))}")
 
     descriptions = {}
     for row in db.execute("SELECT id, description FROM discs WHERE description IS NOT NULL"):
@@ -150,7 +162,11 @@ def main():
     db.close()
 
     outdir.mkdir(parents=True, exist_ok=True)
-    for name, data in (("discs.json", discs), ("descriptions.json", descriptions)):
+    for name, data in (
+        ("discs.json", discs),
+        ("descriptions.json", descriptions),
+        ("brands.json", popular_brands),
+    ):
         path = outdir / name
         with path.open("w") as f:
             json.dump(data, f, separators=(",", ":"))
